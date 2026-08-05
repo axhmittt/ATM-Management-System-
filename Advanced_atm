@@ -1,0 +1,169 @@
+from datetime import datetime
+class Atm:
+    def __init__(self, name, account_no, pin, balance=0):
+        self.name = name
+        self.account_no = account_no
+        self.pin = pin
+        self.balance = balance
+        self.history = []
+
+    def get_time(self):
+        return datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Enter a valid amount")
+            return
+        
+        self.balance += amount
+        self.history.append(f"{self.get_time()} Deposited {amount}")
+        print(f"Hi {self.name} money is deposited in your account")
+    
+    def withdraw(self,amount):
+        if amount <= 0:
+            print("Enter a valid amount")
+        elif amount > self.balance:
+            print("Insufficient balance")
+        else:
+            self.balance -= amount
+            self.history.append(f"{self.get_time()} Withdrawn {amount}")
+            print("Amount withdrawn from your account")
+    
+    def check_balance(self):
+        print(f"Hi {self.name} your account number is {self.account_no}")
+        print(f"Current Balance: {self.balance}")
+    
+    def show_history(self):
+        if len(self.history) == 0:
+            print("No transaction found")
+        else:
+            print("\n===== Transaction History ======")
+
+            for transaction in self.history:
+                print(transaction)
+
+    def save_data(self):
+        with open("ATM.txt","a") as f:
+            for account in accounts.values():
+                print(f"{account.name},{account.account_no}, {account.pin}, {account.balance}\n")
+            print("Data Saved successfully")
+    
+        
+
+a1 = Atm("Ashmit",12345678,188118,5000)
+a2 = Atm("Rohan",98765432,901204,3000)
+a3 = Atm("Sham",55667788,198090,7000)
+
+accounts = {
+    a1.account_no: a1,
+    a2.account_no: a2,
+    a3.account_no: a3,
+}
+
+while True:
+    print("\n====ATM SYSTEM====")
+    print("1.) Create Account")
+    print("2.) Login")
+    print("3.) Exit")
+
+    choice = int(input("Choose number: "))
+
+    if choice == 1:
+        name = input("Enter your name: ")
+        pin = int(input("Enter 6-digit pin: "))
+        balance = float(input("Initial Deposit: "))
+
+        while True:
+            import random
+            account_no = random.randint(100000000,999999999)
+            if account_no not in accounts:
+                break
+        
+        new_user = Atm(name,account_no,pin,balance)
+
+        accounts[account_no]=new_user
+
+        print("\nAccount created Successfully!")
+        print("Your Account number is: ", account_no)
+
+    elif choice == 2:
+        print("\n======ATM LOGIN======")
+        account_no = int(input("Enter Account Number: "))
+        pin = int(input("Enter PIN: "))
+        if account_no in accounts:
+            current_user = accounts[account_no]
+            if current_user.pin == pin:
+                print(f"\nWelcome {current_user.name}")
+
+                while True:
+                    print("\n===Atm Menu===")
+                    print("1.) Deposit")
+                    print("2.) Withdraw")
+                    print("3.) Check Balance")
+                    print("4.) Transfer Money")
+                    print("5.) Show transaction details")
+                    print("6.) Save Data")
+                    print("7.) Logout")
+                        
+                    choice = int(input("Choose option: "))
+
+                    if choice == 1:
+                        amount = float(input("Enter amount you want to deposit: "))
+                        current_user.deposit(amount)
+                        
+                    elif choice == 2:
+                        amount = float(input("Enter amount you want to withdraw: "))
+                        current_user.withdraw(amount)
+                        
+                    elif choice == 3:
+                        current_user.check_balance()
+
+                    elif choice == 4:
+                        receiver_acc = int(input("Enter receiver account number: "))
+
+                        if receiver_acc == current_user.account_no:
+                            print("You cannot transfer money to yourself")
+
+                        elif receiver_acc in accounts:
+                            user_2 = accounts[receiver_acc]
+
+                            amount = float(input("Enter amount to transfer: "))
+
+                            if amount<=current_user.balance:
+                                current_user.balance -= amount
+                                user_2.balance += amount
+                            
+                                current_user.history.append(f"{current_user.get_time()} Transferred {amount} to {user_2.name}")
+
+                                user_2.history.append(f"{user_2.get_time()} Recieved {amount} from {current_user.name}")
+
+                                print("Money transfered successfully!")
+                                
+                            else:
+                                print("Insufficient balance")
+                                
+                        else:
+                                print("Account not found")
+
+                    elif choice == 5:
+                        current_user.show_history()
+                        
+                    elif choice == 6:
+                        current_user.save_data()
+                
+                    elif choice == 7:
+                        print("Logged out sucessful")
+                        break
+
+                    else:
+                        print("Invalid choice")
+                
+            else:
+                print("invalid pin!!")
+            
+        else:
+            print("Account not found")
+    elif choice == 3:
+        print("Good bye!")
+        exit()
+    else:
+        print("Invalid choice")
